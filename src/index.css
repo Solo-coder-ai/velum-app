@@ -1,0 +1,43 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --shadow-border: 0 0 0 1px rgba(255,255,255,0.08);
+  --shadow-border-hover: 0 0 0 1px rgba(255,255,255,0.16);
+}
+
+body {
+  background: #0a0a0a;
+  color: #f5f5f5;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.blotter {
+  background-image: radial-gradient(circle at 1px 1px, rgba(255,255,255,0.04) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+.veil-line {
+  background: linear-gradient(to bottom, transparent, rgba(232,224,213,0.4), transparent);
+}
+
+.veil-breathe {
+  animation: breathe 4s ease-in-out infinite;
+}
+
+@keyframes breathe {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 0.8; }
+}
+
+.house-frame {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.house-screen {
+  width: 100%;
+}
