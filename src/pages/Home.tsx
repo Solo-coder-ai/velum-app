@@ -12,7 +12,7 @@ export default function Home() {
           <p className="text-xs tracking-[0.32em] text-muted uppercase">Patron · men</p>
           <h2 className="mt-3 font-display text-3xl leading-tight tracking-tight sm:text-4xl">I look. Then I ask the desk.</h2>
           <p className="mt-4 text-sm leading-relaxed text-muted">This door is for men. You have no public picture. You photograph a desk word so the Steward knows you are not a ghost. If a face stops you, you write the desk — never her.</p>
-          <Link to="/login" className="inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium transition-[opacity,transform,background-color,color,box-shadow] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50 disabled:pointer-events-none disabled:opacity-40 active:scale-[0.98] [&_svg]:pointer-events-none [&_svg]:size-4 bg-accent text-accent-fg hover:opacity-90 h-11 rounded-md px-4 text-sm mt-6 min-h-11 w-full sm:w-auto">I am a patron</Link>
+          <Link to="/apply/patron" className="inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium transition-[opacity,transform,background-color,color,box-shadow] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50 disabled:pointer-events-none disabled:opacity-40 active:scale-[0.98] [&_svg]:pointer-events-none [&_svg]:size-4 bg-accent text-accent-fg hover:opacity-90 h-11 rounded-md px-4 text-sm mt-6 min-h-11 w-full sm:w-auto">I am a patron</Link>
         </article>
         <div className="my-8 flex items-center justify-center lg:my-0 lg:h-[28rem]">
           <div className="relative flex h-full w-full items-center justify-center lg:w-px">
@@ -27,7 +27,7 @@ export default function Home() {
           <p className="text-xs tracking-[0.32em] text-muted uppercase">Companion · women</p>
           <h2 className="mt-3 font-display text-3xl leading-tight tracking-tight sm:text-4xl">I am a portrait. They cannot reach me.</h2>
           <p className="mt-4 text-sm leading-relaxed text-muted lg:ml-auto">This door is for women. One photograph for the lookbook, and a private likeness with a desk word for the Steward. Men look after the desk has read that word. They ask him. They never write you in the dark.</p>
-          <Link to="/login" className="inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium transition-[opacity,transform,background-color,color,box-shadow] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50 disabled:pointer-events-none disabled:opacity-40 active:scale-[0.98] [&_svg]:pointer-events-none [&_svg]:size-4 bg-accent text-accent-fg hover:opacity-90 h-11 rounded-md px-4 text-sm mt-6 min-h-11 w-full sm:w-auto lg:ml-auto">I am a companion</Link>
+          <Link to="/apply/companion" className="inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium transition-[opacity,transform,background-color,color,box-shadow] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50 disabled:pointer-events-none disabled:opacity-40 active:scale-[0.98] [&_svg]:pointer-events-none [&_svg]:size-4 bg-accent text-accent-fg hover:opacity-90 h-11 rounded-md px-4 text-sm mt-6 min-h-11 w-full sm:w-auto lg:ml-auto">I am a companion</Link>
         </article>
       </section>
       <section className="relative mx-auto max-w-6xl px-4 py-8">
