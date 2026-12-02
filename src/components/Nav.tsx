@@ -8,6 +8,7 @@ export default function Nav() {
         <Link to="/covenant" className="hover:text-fg">Covenant</Link>
         <Link to="/membership" className="hover:text-fg">Membership</Link>
         <Link to="/login" className="hover:text-fg">Login</Link>
+        <Link to="/lookbook" className="hover:text-fg">Lookbook</Link>
         <Link to="/desk" className="hover:text-fg">Desk</Link>
       </div>
     </nav>
