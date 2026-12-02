@@ -1,7 +1,10 @@
+import Nav from '../components/Nav';
 import { Link } from 'react-router-dom';
 
 export default function Membership() {
   return (
+    <>
+      <Nav />
     <main className="mx-auto max-w-3xl px-4 py-8">
       <p className="text-xs tracking-[0.28em] text-muted uppercase">House law</p>
       <h1 className="mt-2 font-display text-4xl tracking-tight">Membership</h1>
@@ -138,5 +141,6 @@ export default function Membership() {
         <Link to="/login" className="text-sm underline">Request admission</Link>
       </div>
     </main>
+    </>
   );
 }
