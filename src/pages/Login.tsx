@@ -1,7 +1,10 @@
+import Nav from '../components/Nav';
 import { Link } from 'react-router-dom';
 
 export default function Login() {
   return (
+    <>
+      <Nav />
     <main className="relative overflow-hidden">
       <div className="pointer-events-none absolute inset-0 blotter"></div>
       <section className="relative mx-auto grid max-w-6xl gap-8 px-4 py-6 lg:grid-cols-[1fr_6rem_1fr] lg:items-center lg:gap-10 lg:py-10">
@@ -53,5 +56,6 @@ export default function Login() {
         </div>
       </section>
     </main>
+    </>
   );
 }
