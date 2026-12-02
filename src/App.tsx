@@ -7,6 +7,8 @@ import Login from './pages/Login';
 import Desk from './pages/Desk';
 import Lookbook from './pages/Lookbook';
 import Plate from './pages/Plate';
+import PatronApply from './pages/PatronApply';
+import CompanionApply from './pages/CompanionApply';
 
 function App() {
   return (
@@ -20,6 +22,8 @@ function App() {
         <Route path="/desk" element={<Desk />} />
         <Route path="/lookbook" element={<Lookbook />} />
         <Route path="/lookbook/:cipher" element={<Plate />} />
+        <Route path="/apply/patron" element={<PatronApply />} />
+        <Route path="/apply/companion" element={<CompanionApply />} />
       </Routes>
     </BrowserRouter>
   );
