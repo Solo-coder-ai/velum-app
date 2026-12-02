@@ -1,6 +1,10 @@
+import Nav from '../components/Nav';
+
 export default function Desk() {
   return (
-    <main className="mx-auto max-w-md px-4 py-12">
+    <>
+      <Nav />
+      <main className="mx-auto max-w-md px-4 py-12">
       <svg viewBox="0 0 48 48" className="size-8 text-accent" aria-hidden="true">
         <circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" strokeWidth="1.2"></circle>
         <path d="M24 6 v36" stroke="currentColor" strokeWidth="1.2"></path>
@@ -23,5 +27,6 @@ export default function Desk() {
         <button type="button" className="text-xs text-muted underline">I forgot the password</button>
       </form>
     </main>
+    </>
   );
 }
