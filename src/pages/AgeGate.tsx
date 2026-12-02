@@ -1,5 +1,3 @@
-import React from 'react';
-
 export default function AgeGate() {
   return (
     <main className="house-frame bg-bg px-6">

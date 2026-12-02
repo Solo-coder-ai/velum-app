@@ -1,5 +1,3 @@
-import React from 'react';
-
 export default function Desk() {
   return (
     <main className="mx-auto max-w-md px-4 py-12">
