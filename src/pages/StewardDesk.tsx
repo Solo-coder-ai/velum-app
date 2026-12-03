@@ -1,165 +1,222 @@
 import { useState } from 'react';
+import { image as patronVault } from '../assets/patron-vault';
+import { image as companionVault } from '../assets/companion-vault';
 
-type Section = 'pulse' | 'asks' | 'guest' | 'wires' | 'vault' | 'dossier' | 'reports' | 'salon' | 'money';
+type View = 'mobile' | 'desktop';
+type Section = 'meetings' | 'asks' | 'payments' | 'guests' | 'admissions' | 'captures' | 'reports' | 'pager' | 'ledger' | 'tools';
 
-const mockAsks = [
-  { id: 1, patron: 'cipher-a', type: 'year', plate: 'veil-7', status: 'incoming' },
-  { id: 2, patron: 'cipher-b', type: 'guest', desire: 'quiet evening', status: 'incoming' },
+const pulseItems = [
+  { label: 'PENDING', value: 0 },
+  { label: 'OPEN ASKS', value: 1 },
+  { label: 'GUESTS', value: 0 },
+  { label: 'GUEST MEMBERS', value: 2 },
+  { label: 'LIVE', value: 0 },
+  { label: 'IN THE HOUSE', value: 3 },
+  { label: 'PORTRAITS', value: 5 },
+  { label: 'REPORTS', value: 0 },
+  { label: 'CAPTURES', value: 0 },
+  { label: 'PATRONS', value: 5 },
+  { label: 'COMPANIONS', value: 5 },
 ];
 
-const mockReports = [
-  { id: 1, reporter: 'cipher-a', reason: 'conduct', target: 'veil-7' },
+const asks = [
+  {
+    id: '023',
+    status: 'OPEN',
+    names: 'Guestpatrontest1 · Favour',
+    question: 'Is she available?',
+    history: ['His paper. Warned 4 times. One report.', 'Her paper. Frozen before.'],
+    time: 'Nov 5 at 04:19 PM',
+    cipher: 'Guestpatrontest1',
+    portrait: companionVault,
+  },
+  {
+    id: '022',
+    status: 'DECLINED',
+    names: 'Patron test1 · Companion Test3',
+    question: 'Is she available?',
+    history: ['They have met'],
+    time: '',
+    cipher: 'Patron test1',
+    portrait: patronVault,
+  },
+];
+
+const sidebarItems: { key: Section; label: string; count?: number }[] = [
+  { key: 'meetings', label: 'MEETINGS', count: 0 },
+  { key: 'asks', label: 'ASKS', count: 1 },
+  { key: 'payments', label: 'PAYMENTS', count: 1 },
+  { key: 'guests', label: 'GUESTS', count: 0 },
+  { key: 'admissions', label: 'ADMISSIONS', count: 0 },
+  { key: 'captures', label: 'CAPTURES', count: 0 },
+  { key: 'reports', label: 'REPORTS', count: 0 },
+  { key: 'pager', label: 'PAGER', count: 40 },
+  { key: 'ledger', label: 'LEDGER' },
+  { key: 'tools', label: 'TOOLS' },
 ];
 
 export default function StewardDesk() {
-  const [section, setSection] = useState<Section>('pulse');
-  const [moneyMarked, setMoneyMarked] = useState(false);
-  const [namedPlate, setNamedPlate] = useState('');
+  const [view, setView] = useState<View>('mobile');
+  const [section, setSection] = useState<Section>('asks');
 
-  const nav = (
-    <nav className="border-b border-white/10 bg-bg/80">
-      <div className="mx-auto flex max-w-6xl flex-wrap gap-4 px-4 py-3 text-xs tracking-[0.2em] uppercase text-muted">
-        <button onClick={() => setSection('pulse')} className={section === 'pulse' ? 'text-fg' : ''}>Pulse</button>
-        <button onClick={() => setSection('asks')} className={section === 'asks' ? 'text-fg' : ''}>Asks <span className="text-accent">2</span></button>
-        <button onClick={() => setSection('guest')} className={section === 'guest' ? 'text-fg' : ''}>Guest</button>
-        <button onClick={() => setSection('wires')} className={section === 'wires' ? 'text-fg' : ''}>Wires</button>
-        <button onClick={() => setSection('vault')} className={section === 'vault' ? 'text-fg' : ''}>Vault</button>
-        <button onClick={() => setSection('dossier')} className={section === 'dossier' ? 'text-fg' : ''}>Dossier</button>
-        <button onClick={() => setSection('reports')} className={section === 'reports' ? 'text-fg' : ''}>Reports <span className="text-accent">1</span></button>
-        <button onClick={() => setSection('salon')} className={section === 'salon' ? 'text-fg' : ''}>Salon</button>
-        <button onClick={() => setSection('money')} className={section === 'money' ? 'text-fg' : ''}>Money</button>
+  const Logo = () => (
+    <svg viewBox="0 0 48 48" className="size-7 text-accent" aria-hidden="true">
+      <circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" strokeWidth="1.2" />
+      <path d="M24 6 v36" stroke="currentColor" strokeWidth="1.2" />
+      <circle cx="24" cy="24" r="5" fill="none" stroke="currentColor" strokeWidth="1.2" />
+    </svg>
+  );
+
+  const PulseGrid = () => (
+    <div className={`mt-6 grid gap-3 ${view === 'mobile' ? 'grid-cols-3' : 'grid-cols-2 max-w-xl'}`}>
+      {pulseItems.map((item) => (
+        <div key={item.label} className="rounded-2xl bg-surface p-4 shadow-[var(--shadow-border)]">
+          <p className="text-[10px] tracking-wide text-muted uppercase">{item.label}</p>
+          <p className="mt-1 font-display text-3xl leading-none">{item.value}</p>
+        </div>
+      ))}
+    </div>
+  );
+
+  const AskCard = ({ ask }: { ask: typeof asks[0] }) => (
+    <div className="mt-4 rounded-2xl bg-surface p-4 shadow-[var(--shadow-border)]">
+      <div className="flex gap-4">
+        <div className="flex flex-col items-center">
+          <div className="h-24 w-16 overflow-hidden rounded-lg bg-raised">
+            <img src={ask.portrait} alt="" className="h-full w-full object-cover" />
+          </div>
+          <div className="mt-2 flex flex-col items-center rounded-xl bg-raised px-3 py-2 text-center">
+            <p className="text-[10px] tracking-wide text-muted uppercase">Vault</p>
+            <button className="mt-1 rounded-md border border-white/10 bg-surface px-3 py-1 text-xs">Open</button>
+          </div>
+          <p className="mt-1 text-[10px] text-muted">{ask.cipher}</p>
+        </div>
+        <div className="flex-1">
+          <div className="flex items-center gap-2">
+            <span className="text-xs text-muted">Ask {ask.id}</span>
+            <span className={`rounded-full px-2 py-0.5 text-[10px] uppercase ${ask.status === 'OPEN' ? 'bg-white/10 text-fg' : 'bg-amber-900/40 text-amber-200'}`}>
+              {ask.status}
+            </span>
+          </div>
+          <p className="mt-1 font-display text-xl leading-tight">{ask.names}</p>
+          <p className="mt-1 text-sm text-muted">{ask.question}</p>
+          <div className="mt-2 space-y-0.5 text-sm text-amber-200/80">
+            {ask.history.map((line, i) => (
+              <p key={i}>{line}</p>
+            ))}
+          </div>
+          {ask.time && <p className="mt-2 text-xs text-muted">{ask.time}</p>}
+        </div>
       </div>
-    </nav>
+    </div>
   );
 
   return (
-    <div className="min-h-screen bg-bg">
-      {nav}
-      <main className="mx-auto max-w-4xl px-4 py-8">
-        {section === 'pulse' && (
-          <div>
-            <p className="text-xs tracking-[0.28em] text-muted uppercase">House pulse</p>
-            <h1 className="mt-2 font-display text-3xl">One mediator. No algorithm.</h1>
-            <p className="mt-3 text-sm text-muted">Every decision goes through the desk.</p>
-            <div className="mt-8 grid gap-4 sm:grid-cols-3">
-              <div className="rounded-xl bg-surface p-4">Asks <span className="text-accent">2</span></div>
-              <div className="rounded-xl bg-surface p-4">Filings <span className="text-accent">1</span></div>
-              <div className="rounded-xl bg-surface p-4">Reports <span className="text-accent">1</span></div>
-            </div>
-          </div>
+    <div className="min-h-screen bg-bg text-fg">
+      {/* Header */}
+      <header className="flex items-center justify-between border-b border-white/10 px-4 py-3">
+        <div className="flex items-center gap-2">
+          <Logo />
+          <span className="text-sm tracking-[0.2em] uppercase">Velum</span>
+        </div>
+        <div className="flex items-center gap-2">
+          <button className="rounded-full border border-white/15 bg-surface px-4 py-1.5 text-xs">Leave</button>
+          <button className="p-1.5">
+            <svg className="size-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <div className={view === 'desktop' ? 'flex' : ''}>
+        {/* Desktop sidebar */}
+        {view === 'desktop' && (
+          <aside className="w-48 shrink-0 border-r border-white/10 py-6 pl-4 pr-2">
+            {sidebarItems.map((item) => (
+              <button
+                key={item.key}
+                onClick={() => setSection(item.key)}
+                className={`mb-1 flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-xs tracking-wide uppercase ${
+                  section === item.key ? 'bg-surface text-fg' : 'text-muted hover:text-fg'
+                }`}
+              >
+                <span>{item.label}</span>
+                {item.count !== undefined && <span>{item.count}</span>}
+              </button>
+            ))}
+          </aside>
         )}
 
-        {section === 'asks' && (
-          <div>
-            <h2 className="font-display text-2xl">Asks queue</h2>
-            <p className="mt-2 text-sm text-muted">Steward carries at most three live asks for one patron.</p>
-            <ul className="mt-4 space-y-3">
-              {mockAsks.map(a => (
-                <li key={a.id} className="rounded-xl bg-surface p-4">
-                  <p className="text-sm">{a.type === 'year' ? `Year ask · ${a.plate}` : `Guest ask · ${a.desire}`}</p>
-                  <p className="text-xs text-muted">Patron {a.patron}</p>
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
+        <main className="flex-1 px-4 py-6">
+          <p className="text-[10px] tracking-[0.3em] text-muted uppercase">
+            {view === 'mobile' ? 'Mobile desk' : 'Desktop desk'}
+          </p>
+          <h1 className="mt-2 font-display text-4xl leading-tight tracking-tight">
+            They ask you. You decide.
+          </h1>
 
-        {section === 'guest' && (
-          <div>
-            <h2 className="font-display text-2xl">Guest path</h2>
-            <p className="mt-2 text-sm text-muted">A guest never opens the lookbook like a year patron does. He writes what he wants, and the Steward names the portrait or declines.</p>
-            <div className="mt-4">
-              <label className="text-xs text-muted">Name a plate</label>
-              <input value={namedPlate} onChange={e => setNamedPlate(e.target.value)} placeholder="veil-7" className="mt-1 flex h-11 w-full rounded-md bg-raised px-3 text-sm" />
-              <button className="mt-3 bg-accent text-accent-fg h-11 rounded-md px-4 text-sm">Name portrait</button>
-              <button className="ml-2 bg-transparent text-fg shadow-[var(--shadow-border)] h-11 rounded-md px-4 text-sm">Decline</button>
-            </div>
-          </div>
-        )}
-
-        {section === 'wires' && (
-          <div>
-            <h2 className="font-display text-2xl">Wires</h2>
-            <p className="mt-2 text-sm text-muted">Desk chat to confirm availability and arrange. Seen only for messages the Steward sent.</p>
-            <div className="mt-4 rounded-xl bg-surface p-4">
-              <p className="text-sm">Wire with cipher-a · veil-7</p>
-              <p className="mt-2 text-xs text-muted">Marks: met / parted — both sides.</p>
-            </div>
-          </div>
-        )}
-
-        {section === 'vault' && (
-          <div>
-            <h2 className="font-display text-2xl">Vault</h2>
-            <p className="mt-2 text-sm text-muted">Private likeness + desk word. Zoom to read the word. Used for identity and restore. Desk only.</p>
-            <div className="mt-6 grid gap-6 sm:grid-cols-2">
-              <div>
-                <p className="text-xs tracking-wide text-muted uppercase">Patron test · vault</p>
-                <div className="mt-2 aspect-[2/3] overflow-hidden rounded-xl bg-raised">
-                  <img src="/images/patron-vault.jpg" alt="Patron vault likeness" className="h-full w-full object-cover" />
-                </div>
-              </div>
-              <div>
-                <p className="text-xs tracking-wide text-muted uppercase">Companion test · Vespera vault</p>
-                <div className="mt-2 aspect-[2/3] overflow-hidden rounded-xl bg-raised">
-                  <img src="/images/companion-vault.jpg" alt="Companion vault likeness" className="h-full w-full object-cover" />
-                </div>
-              </div>
-            </div>
-          </div>
-        )}
-
-        {section === 'dossier' && (
-          <div>
-            <h2 className="font-display text-2xl">Dossier</h2>
-            <p className="mt-2 text-sm">Cipher: veil-7 · Role: Companion · Status: admitted</p>
-            <div className="mt-4">
-              <p className="text-xs text-muted uppercase">Private note</p>
-              <textarea className="mt-1 w-full rounded-md bg-raised px-3 py-2 text-sm" rows={3} placeholder="Steward-only" />
-            </div>
-            <div className="mt-4 text-sm text-muted">
-              <p>History: warned 2026-11-01 · frozen 2026-11-15 · restored on word match</p>
-            </div>
-          </div>
-        )}
-
-        {section === 'reports' && (
-          <div>
-            <h2 className="font-display text-2xl">Reports</h2>
-            <ul className="mt-4 space-y-3">
-              {mockReports.map(r => (
-                <li key={r.id} className="rounded-xl bg-surface p-4">
-                  <p className="text-sm">Report from {r.reporter} · {r.reason}</p>
-                  <div className="mt-3 flex gap-2">
-                    <button className="text-xs underline">Warn</button>
-                    <button className="text-xs underline">Freeze</button>
-                    <button className="text-xs underline">Exile</button>
-                    <button className="text-xs underline">Dismiss</button>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
-
-        {section === 'salon' && (
-          <div>
-            <h2 className="font-display text-2xl">Salon</h2>
-            <p className="mt-2 text-sm text-muted">Steward calls salon from the desk. Salon lookbook stays the red salon book style. House-year benefits apply as already built.</p>
-            <button className="mt-4 bg-accent text-accent-fg h-11 rounded-md px-4 text-sm">Call salon</button>
-          </div>
-        )}
-
-        {section === 'money' && (
-          <div>
-            <h2 className="font-display text-2xl">Money mark</h2>
-            <p className="mt-2 text-sm text-muted">Filing at seal. Year at admit. Mark money before an extra or guest ask opens the wire.</p>
-            <button onClick={() => setMoneyMarked(true)} className="mt-4 bg-accent text-accent-fg h-11 rounded-md px-4 text-sm">
-              {moneyMarked ? 'Marked' : 'Mark money'}
+          {/* Toggle */}
+          <div className="mt-4 inline-flex rounded-full bg-surface p-1">
+            <button
+              onClick={() => setView('mobile')}
+              className={`rounded-full px-4 py-1.5 text-xs tracking-wide uppercase ${view === 'mobile' ? 'bg-bg text-fg' : 'text-muted'}`}
+            >
+              Mobile
+            </button>
+            <button
+              onClick={() => setView('desktop')}
+              className={`rounded-full px-4 py-1.5 text-xs tracking-wide uppercase ${view === 'desktop' ? 'bg-bg text-fg' : 'text-muted'}`}
+            >
+              Desktop
             </button>
           </div>
-        )}
-      </main>
+
+          <p className="mt-4 max-w-lg text-sm leading-relaxed text-muted">
+            {view === 'mobile'
+              ? 'One room at a time. Tools are their own room.'
+              : 'Read the desk word from the likeness. Type it. Ask her if she is available on the companion wire. Tell him on the patron wire. They never read each other.'}
+          </p>
+
+          <PulseGrid />
+
+          {/* Asks content */}
+          {section === 'asks' && (
+            <div className="mt-6">
+              {asks.map((ask) => (
+                <AskCard key={ask.id} ask={ask} />
+              ))}
+            </div>
+          )}
+
+          {section !== 'asks' && (
+            <div className="mt-8 text-sm text-muted">
+              {section.charAt(0).toUpperCase() + section.slice(1)} room. Tools are their own room.
+            </div>
+          )}
+        </main>
+      </div>
+
+      {/* Mobile bottom nav */}
+      {view === 'mobile' && (
+        <nav className="fixed bottom-4 left-1/2 z-10 flex -translate-x-1/2 gap-1 rounded-full bg-surface/90 px-2 py-2 shadow-[var(--shadow-border)] backdrop-blur-sm">
+          {[
+            { key: 'meetings' as Section, label: 'Meetings', count: 0 },
+            { key: 'asks' as Section, label: 'Asks', count: 1 },
+            { key: 'payments' as Section, label: 'Payments', count: 1 },
+            { key: 'guests' as Section, label: 'Guests', count: 0 },
+            { key: 'admissions' as Section, label: 'Admissions', count: 0 },
+          ].map((item) => (
+            <button
+              key={item.key}
+              onClick={() => setSection(item.key)}
+              className={`rounded-full px-3 py-1.5 text-xs ${section === item.key ? 'bg-bg text-fg' : 'text-muted'}`}
+            >
+              {item.label} {item.count}
+            </button>
+          ))}
+        </nav>
+      )}
     </div>
   );
 }
