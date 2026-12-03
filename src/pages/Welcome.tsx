@@ -117,44 +117,43 @@ export default function Welcome() {
           <p className="mt-2 text-sm text-muted">One portrait. One desk. Desire is carried, never posted.</p>
         </div>
       </section>
-    </div>
 
-    {/* Rooms side menu — patron side */}
-    {menuOpen && (
-      <div className="fixed inset-0 z-50" onClick={() => setMenuOpen(false)}>
-        <div className="absolute inset-0 bg-black/50" />
-        <aside
-          className="absolute right-0 top-0 flex h-full w-72 flex-col bg-bg p-6 shadow-[var(--shadow-border)]"
-          onClick={e => e.stopPropagation()}
-        >
-          <p className="text-xs tracking-[0.3em] text-muted uppercase">Rooms</p>
-          <nav className="mt-6 space-y-1">
-            {[
-              { label: 'I  The House', path: '/welcome', current: true },
-              { label: 'II  Lookbook', path: '/lookbook' },
-              { label: 'III  The File', path: '/home' },
-              { label: 'IV  The Salon', path: '/home', accent: true },
-              { label: 'V  Covenant', path: '/covenant' },
-              { label: 'VI  Membership', path: '/membership' },
-            ].map(item => (
-              <button
-                key={item.label}
-                type="button"
-                onClick={() => {
-                  setMenuOpen(false);
-                  if (item.path) navigate(item.path);
-                }}
-                className={`block w-full rounded-lg px-3 py-2.5 text-left text-sm tracking-wide uppercase ${
-                  item.current ? 'bg-surface text-fg' : item.accent ? 'text-amber-200/80' : 'text-muted hover:text-fg'
-                }`}
-              >
-                {item.label}
-              </button>
-            ))}
-          </nav>
-        </aside>
-      </div>
-    )}
+      {/* Rooms side menu — patron side */}
+      {menuOpen && (
+        <div className="fixed inset-0 z-50" onClick={() => setMenuOpen(false)}>
+          <div className="absolute inset-0 bg-black/50" />
+          <aside
+            className="absolute right-0 top-0 flex h-full w-72 flex-col bg-bg p-6 shadow-[var(--shadow-border)]"
+            onClick={e => e.stopPropagation()}
+          >
+            <p className="text-xs tracking-[0.3em] text-muted uppercase">Rooms</p>
+            <nav className="mt-6 space-y-1">
+              {[
+                { label: 'I  The House', path: '/welcome', current: true },
+                { label: 'II  Lookbook', path: '/lookbook' },
+                { label: 'III  The File', path: '/home' },
+                { label: 'IV  The Salon', path: '/home', accent: true },
+                { label: 'V  Covenant', path: '/covenant' },
+                { label: 'VI  Membership', path: '/membership' },
+              ].map(item => (
+                <button
+                  key={item.label}
+                  type="button"
+                  onClick={() => {
+                    setMenuOpen(false);
+                    if (item.path) navigate(item.path);
+                  }}
+                  className={`block w-full rounded-lg px-3 py-2.5 text-left text-sm tracking-wide uppercase ${
+                    item.current ? 'bg-surface text-fg' : item.accent ? 'text-amber-200/80' : 'text-muted hover:text-fg'
+                  }`}
+                >
+                  {item.label}
+                </button>
+              ))}
+            </nav>
+          </aside>
+        </div>
+      )}
     </div>
   );
 }
