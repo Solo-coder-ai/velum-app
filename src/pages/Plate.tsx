@@ -3,6 +3,14 @@ import { useState } from 'react';
 import Nav from '../components/Nav';
 
 const plates: Record<string, any> = {
+  'Vespera': {
+    cipher: 'Vespera',
+    age: 28,
+    about: 'Quiet evenings and good conversation.',
+    boundaries: 'No public photos. Desk only.',
+    availability: 'Weekends',
+    portrait: '/images/vespera-lookbook.jpg'
+  },
   'veil-7': {
     cipher: 'veil-7',
     age: 28,
