@@ -1,9 +1,10 @@
-import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useState, useEffect } from 'react';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useSession } from '../session';
 
 export default function Login() {
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
   const { setSession } = useSession();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -11,7 +12,12 @@ export default function Login() {
   const [error, setError] = useState('');
   const [showPass, setShowPass] = useState(false);
   const [modalOpen, setModalOpen] = useState(false);
-  const [modalDoor, setModalDoor] = useState<'patron' | 'companion' | null>(null);
+
+  // Allow direct entry from main doors via ?door=patron or ?door=companion
+  useEffect(() => {
+    const d = searchParams.get('door');
+    if (d === 'patron' || d === 'companion') setDoor(d);
+  }, [searchParams]);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -49,16 +55,9 @@ export default function Login() {
     </svg>
   );
 
-  const openModal = () => {
-    setModalDoor(null);
-    setModalOpen(true);
-  };
-
-  const confirmDoor = () => {
-    if (modalDoor) {
-      setDoor(modalDoor);
-      setModalOpen(false);
-    }
+  const chooseDoor = (d: 'patron' | 'companion') => {
+    setDoor(d);
+    setModalOpen(false);
   };
 
   return (
@@ -77,7 +76,7 @@ export default function Login() {
         <div className="flex items-center gap-2">
           <button
             type="button"
-            onClick={openModal}
+            onClick={() => setModalOpen(true)}
             className="rounded-full bg-accent px-4 py-1.5 text-xs font-medium text-accent-fg"
           >
             Request admission
@@ -94,18 +93,24 @@ export default function Login() {
         <h1 className="font-display text-4xl tracking-tight">Admission</h1>
 
         {/* Current door card */}
-        <div className="mt-6 rounded-2xl border border-white/10 bg-surface p-5">
+        <div
+          className={`mt-6 rounded-2xl border p-5 ${
+            door === 'companion'
+              ? 'border-rose-900/50 bg-rose-950/30'
+              : 'border-white/10 bg-surface'
+          }`}
+        >
           <p className="text-[10px] tracking-[0.25em] text-muted uppercase">
             {door === 'patron' ? 'Patron · Man' : 'Companion · Woman'}
           </p>
           <p className="mt-2 font-display text-2xl leading-tight">
             {door === 'patron'
               ? 'You look. You ask the desk. You never write her.'
-              : 'I am a portrait. They cannot reach me.'}
+              : 'You are a portrait. They cannot write you.'}
           </p>
           <button
             type="button"
-            onClick={() => setDoor(door === 'patron' ? 'companion' : 'patron')}
+            onClick={() => setModalOpen(true)}
             className="mt-3 text-sm underline text-muted"
           >
             This is the wrong door
@@ -168,7 +173,7 @@ export default function Login() {
         </form>
 
         <div className="mt-6 space-y-3 text-sm">
-          <button type="button" onClick={openModal} className="block text-muted underline">
+          <button type="button" onClick={() => setModalOpen(true)} className="block text-muted underline">
             Found a new account
           </button>
           <button type="button" className="block text-muted underline">
@@ -177,7 +182,7 @@ export default function Login() {
         </div>
       </main>
 
-      {/* Request admission modal */}
+      {/* Request admission modal — optional path */}
       {modalOpen && (
         <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/60 p-4 sm:items-center">
           <div className="relative w-full max-w-md rounded-2xl bg-surface p-5 shadow-[var(--shadow-border)]">
@@ -198,10 +203,8 @@ export default function Login() {
 
             <button
               type="button"
-              onClick={() => setModalDoor('patron')}
-              className={`mt-4 w-full rounded-2xl border p-4 text-left ${
-                modalDoor === 'patron' ? 'border-white/30 bg-bg' : 'border-white/10 bg-bg/40'
-              }`}
+              onClick={() => chooseDoor('patron')}
+              className="mt-4 w-full rounded-2xl border border-white/10 bg-bg/40 p-4 text-left"
             >
               <p className="text-[10px] tracking-[0.25em] text-muted uppercase">Patron · Men</p>
               <p className="mt-1 font-display text-xl leading-tight">I look. Then I ask the desk.</p>
@@ -212,10 +215,8 @@ export default function Login() {
 
             <button
               type="button"
-              onClick={() => setModalDoor('companion')}
-              className={`mt-3 w-full rounded-2xl border p-4 text-left ${
-                modalDoor === 'companion' ? 'border-rose-900/60 bg-rose-950/40' : 'border-rose-900/30 bg-rose-950/20'
-              }`}
+              onClick={() => chooseDoor('companion')}
+              className="mt-3 w-full rounded-2xl border border-rose-900/50 bg-rose-950/30 p-4 text-left"
             >
               <p className="text-[10px] tracking-[0.25em] text-muted uppercase">Companion · Women</p>
               <p className="mt-1 font-display text-xl leading-tight">I am a portrait. They cannot reach me.</p>
@@ -226,9 +227,8 @@ export default function Login() {
 
             <button
               type="button"
-              onClick={confirmDoor}
-              disabled={!modalDoor}
-              className="mt-5 flex h-11 w-full items-center justify-center rounded-xl bg-accent text-sm font-medium text-accent-fg disabled:opacity-40"
+              disabled
+              className="mt-5 flex h-11 w-full items-center justify-center rounded-xl bg-accent/40 text-sm font-medium text-accent-fg opacity-60"
             >
               Enter
             </button>
