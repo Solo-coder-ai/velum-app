@@ -220,23 +220,30 @@ export default function StewardDesk() {
       </div>
 
       {view === 'mobile' && (
-        <nav className="fixed bottom-4 left-1/2 z-10 flex -translate-x-1/2 gap-1 rounded-full bg-surface/90 px-2 py-2 shadow-[var(--shadow-border)] backdrop-blur-sm">
-          {([
-            { key: 'meetings' as Section, label: 'Meetings' },
-            { key: 'asks' as Section, label: 'Asks' },
-            { key: 'payments' as Section, label: 'Payments' },
-            { key: 'guests' as Section, label: 'Guests' },
-            { key: 'admissions' as Section, label: 'Admissions' },
-          ]).map((item) => (
-            <button
-              key={item.key}
-              type="button"
-              onClick={() => setSection(item.key)}
-              className={`rounded-full px-3 py-1.5 text-xs ${section === item.key ? 'bg-bg text-fg' : 'text-muted'}`}
-            >
-              {item.label} {navCounts[item.key] ?? 0}
-            </button>
-          ))}
+        <nav className="fixed bottom-4 left-1/2 z-10 max-w-[calc(100%-1.5rem)] -translate-x-1/2 overflow-x-auto rounded-full bg-surface/90 px-2 py-2 shadow-[var(--shadow-border)] backdrop-blur-sm">
+          <div className="flex gap-1 whitespace-nowrap">
+            {([
+              { key: 'meetings' as Section, label: 'Meetings' },
+              { key: 'asks' as Section, label: 'Asks' },
+              { key: 'payments' as Section, label: 'Payments' },
+              { key: 'guests' as Section, label: 'Guests' },
+              { key: 'admissions' as Section, label: 'Admissions' },
+              { key: 'captures' as Section, label: 'Captures' },
+              { key: 'reports' as Section, label: 'Reports' },
+              { key: 'pager' as Section, label: 'Pager' },
+              { key: 'ledger' as Section, label: 'Ledger' },
+              { key: 'tools' as Section, label: 'Tools' },
+            ]).map((item) => (
+              <button
+                key={item.key}
+                type="button"
+                onClick={() => setSection(item.key)}
+                className={`shrink-0 rounded-full px-3 py-1.5 text-xs ${section === item.key ? 'bg-bg text-fg' : 'text-muted'}`}
+              >
+                {item.label} {navCounts[item.key] ?? 0}
+              </button>
+            ))}
+          </div>
         </nav>
       )}
     </div>
