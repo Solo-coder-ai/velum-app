@@ -91,9 +91,20 @@ export default function StewardDesk() {
         {section === 'vault' && (
           <div>
             <h2 className="font-display text-2xl">Vault</h2>
-            <p className="mt-2 text-sm text-muted">Private likeness + desk word. Zoom to read the word. Used for identity and restore.</p>
-            <div className="mt-4 aspect-[2/3] max-w-sm overflow-hidden rounded-xl bg-raised">
-              <div className="flex h-full items-center justify-center text-muted">Likeness · desk word</div>
+            <p className="mt-2 text-sm text-muted">Private likeness + desk word. Zoom to read the word. Used for identity and restore. Desk only.</p>
+            <div className="mt-6 grid gap-6 sm:grid-cols-2">
+              <div>
+                <p className="text-xs tracking-wide text-muted uppercase">Patron test · vault</p>
+                <div className="mt-2 aspect-[2/3] overflow-hidden rounded-xl bg-raised">
+                  <img src="/images/patron-vault.jpg" alt="Patron vault likeness" className="h-full w-full object-cover" />
+                </div>
+              </div>
+              <div>
+                <p className="text-xs tracking-wide text-muted uppercase">Companion test · Vespera vault</p>
+                <div className="mt-2 aspect-[2/3] overflow-hidden rounded-xl bg-raised">
+                  <img src="/images/companion-vault.jpg" alt="Companion vault likeness" className="h-full w-full object-cover" />
+                </div>
+              </div>
             </div>
           </div>
         )}
