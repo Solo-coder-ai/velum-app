@@ -132,3 +132,5 @@ export class HouseStore {
   // Rule: freeze keeps vault for word-match restore
   // Rule: no phone in about/boundaries (validated at filing)
 }
+
+export const house = new HouseStore();
