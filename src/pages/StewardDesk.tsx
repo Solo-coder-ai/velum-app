@@ -78,11 +78,7 @@ export default function StewardDesk() {
   );
 
   const handleLeave = () => {
-    if (window.history.length > 1) {
-      navigate(-1);
-    } else {
-      navigate('/steward');
-    }
+    navigate('/steward');
   };
 
   return (
