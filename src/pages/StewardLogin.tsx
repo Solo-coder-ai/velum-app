@@ -8,7 +8,7 @@ export default function StewardLogin() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (email && password) {
+    if (email.toLowerCase() === 'steward@test.velum' && password === 'TestSteward123') {
       navigate('/desk');
     }
   };

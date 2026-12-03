@@ -17,23 +17,29 @@ export default function Login() {
     setError('');
     if (!email || !password) return;
 
-    const isPatron = email.includes('patron');
-    const isCompanion = email.includes('companion');
+    const testAccounts: Record<string, { password: string; role: 'patron' | 'companion' }> = {
+      'patron@test.velum': { password: 'TestPatron123', role: 'patron' },
+      'companion@test.velum': { password: 'TestCompanion123', role: 'companion' },
+    };
 
-    if (door === 'patron' && isCompanion) {
-      setError('These credentials belong to a companion. The patron door is closed to you.');
-      setTimeout(() => navigate('/home'), 5000);
+    const account = testAccounts[email.toLowerCase()];
+    if (account && account.password === password) {
+      if (door === 'patron' && account.role === 'companion') {
+        setError('These credentials belong to a companion. The patron door is closed to you.');
+        setTimeout(() => navigate('/home'), 5000);
+        return;
+      }
+      if (door === 'companion' && account.role === 'patron') {
+        setError('These credentials belong to a patron. The companion door is closed to you.');
+        setTimeout(() => navigate('/home'), 5000);
+        return;
+      }
+      setSession(account.role, email);
+      navigate(account.role === 'patron' ? '/lookbook' : '/home');
       return;
     }
-    if (door === 'companion' && isPatron) {
-      setError('These credentials belong to a patron. The companion door is closed to you.');
-      setTimeout(() => navigate('/home'), 5000);
-      return;
-    }
 
-    const role = isCompanion ? 'companion' : 'patron';
-    setSession(role, email);
-    navigate(role === 'patron' ? '/lookbook' : '/home');
+    setError('Invalid credentials.');
   };
 
   return (
