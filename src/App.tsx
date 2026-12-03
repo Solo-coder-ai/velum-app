@@ -11,24 +11,27 @@ import PatronApply from './pages/PatronApply';
 import CompanionApply from './pages/CompanionApply';
 import StewardLogin from './pages/StewardLogin';
 import StewardDesk from './pages/StewardDesk';
+import { SessionProvider } from './session';
 
 function App() {
   return (
-    <BrowserRouter>
-      <Routes>
-        <Route path="/" element={<AgeGate />} />
-        <Route path="/home" element={<Home />} />
-        <Route path="/covenant" element={<Covenant />} />
-        <Route path="/membership" element={<Membership />} />
-        <Route path="/login" element={<Login />} />
-        <Route path="/desk" element={<StewardDesk />} />
-        <Route path="/steward" element={<StewardLogin />} />
-        <Route path="/lookbook" element={<Lookbook />} />
-        <Route path="/lookbook/:cipher" element={<Plate />} />
-        <Route path="/apply/patron" element={<PatronApply />} />
-        <Route path="/apply/companion" element={<CompanionApply />} />
-      </Routes>
-    </BrowserRouter>
+    <SessionProvider>
+      <BrowserRouter>
+        <Routes>
+          <Route path="/" element={<AgeGate />} />
+          <Route path="/home" element={<Home />} />
+          <Route path="/covenant" element={<Covenant />} />
+          <Route path="/membership" element={<Membership />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/desk" element={<StewardDesk />} />
+          <Route path="/steward" element={<StewardLogin />} />
+          <Route path="/lookbook" element={<Lookbook />} />
+          <Route path="/lookbook/:cipher" element={<Plate />} />
+          <Route path="/apply/patron" element={<PatronApply />} />
+          <Route path="/apply/companion" element={<CompanionApply />} />
+        </Routes>
+      </BrowserRouter>
+    </SessionProvider>
   );
 }
 
