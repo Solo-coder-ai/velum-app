@@ -12,6 +12,7 @@ import PatronApply from './pages/PatronApply';
 import CompanionApply from './pages/CompanionApply';
 import StewardLogin from './pages/StewardLogin';
 import StewardDesk from './pages/StewardDesk';
+import Welcome from './pages/Welcome';
 
 function App() {
   return (
@@ -23,6 +24,7 @@ function App() {
         <Route path="/covenant" element={<Covenant />} />
         <Route path="/membership" element={<Membership />} />
         <Route path="/login" element={<Login />} />
+        <Route path="/welcome" element={<Welcome />} />
         <Route path="/desk" element={<StewardDesk />} />
         <Route path="/steward" element={<StewardLogin />} />
         <Route path="/lookbook" element={<Lookbook />} />

@@ -40,7 +40,7 @@ export default function Login() {
         return;
       }
       setSession(account.role, email);
-      navigate(account.role === 'patron' ? '/lookbook' : '/home');
+      navigate('/welcome');
       return;
     }
 
