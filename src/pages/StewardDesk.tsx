@@ -11,6 +11,7 @@ export default function StewardDesk() {
   const navigate = useNavigate();
   const [view, setView] = useState<View>('mobile');
   const [section, setSection] = useState<Section>('asks');
+  const [menuOpen, setMenuOpen] = useState(false);
 
   // Live counts from the real store. All start at 0 when the house is empty.
   const patrons = house.members.filter(m => m.role === 'patron').length;
@@ -96,7 +97,7 @@ export default function StewardDesk() {
           >
             Leave
           </button>
-          <button type="button" className="p-1.5" aria-label="Menu">
+          <button type="button" onClick={() => setMenuOpen(true)} className="p-1.5" aria-label="Menu">
             <svg className="size-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4 6h16M4 12h16M4 18h16" />
             </svg>
@@ -245,6 +246,41 @@ export default function StewardDesk() {
             ))}
           </div>
         </nav>
+      )}
+      {/* Rooms side menu */}
+      {menuOpen && (
+        <div className="fixed inset-0 z-50" onClick={() => setMenuOpen(false)}>
+          <div className="absolute inset-0 bg-black/50" />
+          <aside
+            className="absolute right-0 top-0 flex h-full w-72 flex-col bg-bg p-6 shadow-[var(--shadow-border)]"
+            onClick={e => e.stopPropagation()}
+          >
+            <p className="text-xs tracking-[0.3em] text-muted uppercase">Rooms</p>
+            <nav className="mt-6 space-y-1">
+              {[
+                { label: 'I  The House', path: '/home' },
+                { label: 'II  The Desk', path: '/desk', current: true },
+                { label: 'III  The Salon', path: '/home' },
+                { label: 'IV  Covenant', path: '/covenant' },
+                { label: 'V  Membership', path: '/membership' },
+              ].map(item => (
+                <button
+                  key={item.label}
+                  type="button"
+                  onClick={() => {
+                    setMenuOpen(false);
+                    if (item.path) navigate(item.path);
+                  }}
+                  className={`block w-full rounded-lg px-3 py-2.5 text-left text-sm tracking-wide uppercase ${
+                    item.current ? 'bg-surface text-fg' : 'text-muted hover:text-fg'
+                  }`}
+                >
+                  {item.label}
+                </button>
+              ))}
+            </nav>
+          </aside>
+        </div>
       )}
     </div>
   );
