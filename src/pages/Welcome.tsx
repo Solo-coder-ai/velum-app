@@ -53,12 +53,12 @@ export default function Welcome() {
       <section className="mx-auto max-w-md px-4 py-16 text-center">
         <p className="text-xs tracking-[0.32em] text-muted uppercase">The House</p>
         <h1 className="mt-4 font-display text-4xl leading-tight tracking-tight sm:text-5xl">
-          {isCompanion ? 'You are a portrait.' : 'You look. Then you ask the desk.'}
+          {isCompanion ? 'You are a portrait.' : 'You may look.'}
         </h1>
         <p className="mt-6 text-sm leading-relaxed text-muted">
           {isCompanion
             ? 'Men look. Women are seen. Desire goes to the Steward. Nobody is admitted until the desk reads the word from their likeness.'
-            : 'You have no public picture. You photograph a desk word so the Steward knows you are not a ghost. If a face stops you, you write the desk — never her. Nobody is admitted until the desk reads the word from their likeness.'}
+            : 'Men look. Women are seen. Desire goes to the Steward. Nobody is admitted until the desk reads the word from their likeness.'}
         </p>
         <div className="mt-10 flex flex-col items-center gap-3">
           <button
